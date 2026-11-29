@@ -1,4 +1,6 @@
  
+/* General Page Styling */
+ 
 body {
     font-family: Arial, Helvetica, sans-serif;
     background: #f5f6f6;
@@ -6,6 +8,8 @@ body {
     padding: 40px;
     color: #252525;
 }
+ 
+/* Main Container */
  
 .container {
     max-width: 750px;
@@ -17,11 +21,27 @@ body {
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
  
+/* Heading */
+ 
 h1 {
-    color: #006b4f;
+    color: #007A53;
     font-size: 28px;
     font-weight: 600;
+    margin-bottom: 8px;
 }
+ 
+.subtitle {
+    color: #68736D;
+    font-size: 15px;
+}
+ 
+h3 {
+    color: #252525;
+    font-size: 16px;
+    margin-top: 25px;
+}
+ 
+/* Text Area */
  
 textarea {
     width: 100%;
@@ -39,14 +59,16 @@ textarea {
 textarea:focus,
 select:focus {
     outline: none;
-    border-color: #00805e;
-    box-shadow: 0 0 0 2px rgba(0, 128, 94, 0.10);
+    border-color: #007A53;
+    box-shadow: 0 0 0 2px rgba(0, 122, 83, 0.10);
 }
+ 
+/* Dropdown */
  
 select {
     width: 100%;
     padding: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
     border: 1px solid #d5dcd8;
     border-radius: 6px;
     background: #ffffff;
@@ -55,31 +77,78 @@ select {
     color: #252525;
 }
  
-button {
-    background: #007a53;
+/* Button Group */
+ 
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+ 
+/* Generate Button */
+ 
+#generateBtn {
+    background: #007A53;
     color: #ffffff;
     border: none;
     padding: 14px;
     width: 100%;
     border-radius: 6px;
     cursor: pointer;
-    font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
     font-weight: 600;
     transition: background 0.2s ease;
 }
  
-button:hover {
-    background: #005f41;
+#generateBtn:hover {
+    background: #005F41;
 }
  
+/* Download Excel Button */
+ 
+#downloadExcelBtn {
+    background: #ffffff;
+    color: #007A53;
+    border: 2px solid #007A53;
+    padding: 14px;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+ 
+#downloadExcelBtn:hover {
+    background: #EAF3EF;
+}
+ 
+/* Results Section */
+ 
 #result {
-    margin-top: 20px;
+    margin-top: 22px;
     padding: 15px;
     background: #f7f9f8;
     border: 1px solid #e0e4e2;
     border-radius: 6px;
     color: #252525;
     line-height: 1.6;
+}
+ 
+/* Mobile Responsive */
+ 
+@media (max-width: 600px) {
+ 
+    body {
+        padding: 15px;
+    }
+ 
+    .container {
+        padding: 20px;
+    }
+ 
+    h1 {
+        font-size: 24px;
+    }
 }
  

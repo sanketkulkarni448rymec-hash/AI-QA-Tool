@@ -1,17 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
+ 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
     <title>AI QA Test Generator</title>
+ 
     <link rel="stylesheet" href="style.css">
 </head>
+ 
 <body>
  
     <div class="container">
  
         <h1>AI QA Assistant</h1>
-        <p>AI Powered Test Case Generator</p>
+ 
+        <p class="subtitle">
+            AI Powered Test Case Generator
+        </p>
  
         <h3>Enter Your Requirement</h3>
  
@@ -29,9 +36,19 @@
             <option value="Boundary">Boundary</option>
         </select>
  
-        <button id="generateBtn">
-            Generate Test Cases
-        </button>
+        <div class="button-group">
+ 
+            <button type="button" id="generateBtn">
+                Generate Test Cases
+            </button>
+ 
+            <button
+                type="button"
+                id="downloadExcelBtn">
+                Download Excel
+            </button>
+ 
+        </div>
  
         <div id="result"></div>
  
@@ -40,4 +57,5 @@
     <script src="script.js"></script>
  
 </body>
+ 
 </html>
