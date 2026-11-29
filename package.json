@@ -6,7 +6,7 @@
   "main": "server.ts",
   "scripts": {
     "dev": "tsx server.ts",
-    "start": "tsx server.ts",
+    "start": "node --import tsx server.ts",
     "test": "echo \"No tests configured\""
   },
   "keywords": [],
@@ -16,11 +16,11 @@
   "dependencies": {
     "@google/genai": "^3.6.1",
     "dotenv": "^18.0.10",
-    "openai": "^7.65.0"
+    "openai": "^7.65.0",
+    "tsx": "^4.23.15"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
 }
