@@ -1,61 +1,271 @@
+
 <!DOCTYPE html>
 <html lang="en">
- 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
- 
-    <title>AI QA Test Generator</title>
- 
+
+    <title>AI QA Tool</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
- 
+
 <body>
- 
-    <div class="container">
- 
-        <h1>AI QA Assistant</h1>
- 
-        <p class="subtitle">
-            AI Powered Test Case Generator
-        </p>
- 
-        <h3>Enter Your Requirement</h3>
- 
-        <textarea
-            id="requirement"
-            placeholder="Example: Verify create new user functionality">
-        </textarea>
- 
-        <h3>Select Scenario Type</h3>
- 
-        <select id="scenarioType">
-            <option value="All">All Scenarios</option>
-            <option value="Positive">Positive</option>
-            <option value="Negative">Negative</option>
-            <option value="Boundary">Boundary</option>
-        </select>
- 
-        <div class="button-group">
- 
-            <button type="button" id="generateBtn">
-                Generate Test Cases
-            </button>
- 
-            <button
-                type="button"
-                id="downloadExcelBtn">
-                Download Excel
-            </button>
- 
-        </div>
- 
-        <div id="result"></div>
- 
+
+    <div class="app-container">
+
+        <!-- LEFT MENU BAR -->
+        <aside class="sidebar">
+
+            <h2>AI QA Tool</h2>
+
+            <nav>
+
+                <button
+                    id="generatorNavBtn"
+                    class="nav-btn active"
+                    type="button">
+                    Test Case Generator
+                </button>
+
+                <button
+                    id="evidenceNavBtn"
+                    class="nav-btn"
+                    type="button">
+                    Evidence Management
+                </button>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+
+            <!-- =================================
+                 TEST CASE GENERATOR
+            ================================== -->
+
+            <section id="generatorSection" class="content-section">
+
+                <h1>Test Case Generator</h1>
+
+                <p>
+                    Generate clear and understandable test cases using AI
+                    based on your requirements and acceptance criteria.
+                </p>
+
+                <div class="panel">
+
+                    <h3>Enter Requirement</h3>
+
+                    <div class="form-group">
+
+                        <label for="requirement">
+                            Requirement / Acceptance Criteria
+                        </label>
+
+                        <textarea
+                            id="requirement"
+                            rows="7"
+                            placeholder="Enter your requirement or acceptance criteria here..."></textarea>
+
+                    </div>
+
+                    <button
+                        id="generateBtn"
+                        class="primary-btn"
+                        type="button">
+                        Generate Test Cases
+                    </button>
+
+
+                    <!-- HUMAN-READABLE TEST CASE RESULTS -->
+
+                    <div id="result" aria-live="polite"></div>
+
+
+                    <!-- EXPORT ALL TEST CASES -->
+
+                    <div id="exportActions" style="display:none;">
+
+                        <button
+                            id="downloadExcelBtn"
+                            class="success-btn"
+                            type="button">
+                            Export All Test Cases to Excel
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 EVIDENCE MANAGEMENT
+            ================================== -->
+
+            <section
+                id="evidenceSection"
+                class="content-section"
+                style="display:none;">
+
+                <h1>Evidence Management</h1>
+
+                <p>
+                    Upload, manage, view and download test execution evidence.
+                </p>
+
+
+                <!-- UPLOAD EVIDENCE -->
+
+                <div class="panel">
+
+                    <h3>Upload Evidence</h3>
+
+
+                    <!-- EVIDENCE TITLE -->
+
+                    <div class="form-group">
+
+                        <label for="evidenceTitle">
+                            Evidence Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="evidenceTitle"
+                            placeholder="Enter evidence title"
+                            required>
+
+                    </div>
+
+
+                    <!-- TEST CASE ID -->
+
+                    <div class="form-group">
+
+                        <label for="testCaseId">
+                            Test Case ID
+                        </label>
+
+                        <input
+                            type="text"
+                            id="testCaseId"
+                            placeholder="Enter test case ID"
+                            required>
+
+                    </div>
+
+
+                    <!-- GENERAL DESCRIPTION -->
+
+                    <div class="form-group">
+
+                        <label for="evidenceDescription">
+                            Overall Evidence Description
+                        </label>
+
+                        <textarea
+                            id="evidenceDescription"
+                            rows="4"
+                            placeholder="Enter overall evidence description"></textarea>
+
+                    </div>
+
+
+                    <!-- FILE SELECTION -->
+
+                    <div class="form-group">
+
+                        <label for="evidenceFile">
+                            Select Evidence Files
+                        </label>
+
+                        <input
+                            type="file"
+                            id="evidenceFile"
+                            multiple
+                            accept=".png,.jpg,.jpeg,.webp,.gif,.pdf,.txt,.log,.csv,.doc,.docx,.mp4">
+
+                        <small>
+                            Select up to 10 files at a time.
+                            Each file can have its own description.
+                        </small>
+
+                    </div>
+
+
+                    <!-- SELECTED FILES AND INDIVIDUAL DESCRIPTIONS -->
+
+                    <div id="selectedFiles"></div>
+
+
+                    <!-- UPLOAD BUTTON -->
+
+                    <button
+                        id="uploadEvidenceBtn"
+                        class="primary-btn"
+                        type="button">
+                        Upload Evidence
+                    </button>
+
+
+                    <!-- UPLOAD STATUS -->
+
+                    <div
+                        id="evidenceResult"
+                        aria-live="polite">
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================
+                     UPLOADED EVIDENCE RECORDS
+                ================================== -->
+
+                <div class="panel">
+
+                    <div class="section-header">
+
+                        <h3>Uploaded Evidence Records</h3>
+
+                        <button
+                            id="refreshEvidenceBtn"
+                            class="secondary-btn"
+                            type="button">
+                            Refresh
+                        </button>
+
+                    </div>
+
+
+                    <!-- EVIDENCE LIST -->
+
+                    <div id="evidenceList">
+
+                        <p>Loading evidence records...</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
     </div>
- 
+
+
+    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
- 
+
 </body>
- 
 </html>
