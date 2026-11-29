@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI QA Test Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+    <div class="container">
+ 
+        <h1>AI QA Assistant</h1>
+        <p>AI Powered Test Case Generator</p>
+ 
+        <h3>Enter Your Requirement</h3>
+ 
+        <textarea
+            id="requirement"
+            placeholder="Example: Verify create new user functionality">
+        </textarea>
+ 
+        <h3>Select Scenario Type</h3>
+ 
+        <select id="scenarioType">
+            <option value="All">All Scenarios</option>
+            <option value="Positive">Positive</option>
+            <option value="Negative">Negative</option>
+            <option value="Boundary">Boundary</option>
+        </select>
+ 
+        <button id="generateBtn">
+            Generate Test Cases
+        </button>
+ 
+        <div id="result"></div>
+ 
+    </div>
+ 
+    <script src="script.js"></script>
+ 
+</body>
+</html>
