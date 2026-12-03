@@ -1,0 +1,103 @@
+
+/* ==========================================
+   QUALIAI - AI RESPONSE STYLING
+========================================== */
+
+.assistant-message .message-content {
+    line-height: 1.7;
+    font-size: 15px;
+    color: #333;
+    overflow-wrap: anywhere;
+}
+
+.assistant-message .message-content h1,
+.assistant-message .message-content h2,
+.assistant-message .message-content h3 {
+    color: #173f35;
+    margin: 20px 0 10px;
+    line-height: 1.35;
+}
+
+.assistant-message .message-content h1 { font-size: 23px; }
+.assistant-message .message-content h2 { font-size: 20px; }
+.assistant-message .message-content h3 { font-size: 17px; }
+
+.assistant-message .message-content p {
+    margin: 10px 0;
+}
+
+.assistant-message .message-content strong {
+    color: #173f35;
+    font-weight: 700;
+}
+
+.assistant-message .message-content ul,
+.assistant-message .message-content ol {
+    padding-left: 25px;
+    margin: 12px 0;
+}
+
+.assistant-message .message-content li {
+    margin: 6px 0;
+}
+
+.assistant-message .message-content blockquote {
+    border-left: 4px solid #26966e;
+    padding: 10px 15px;
+    margin: 14px 0;
+    background: #f2f8f5;
+    border-radius: 4px;
+}
+
+.assistant-message .message-content pre {
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 16px;
+    border-radius: 9px;
+    overflow-x: auto;
+    margin: 14px 0;
+}
+
+.assistant-message .message-content code {
+    font-family: Consolas, monospace;
+    background: #edf1f0;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+.assistant-message .message-content pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+.assistant-message .message-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    display: block;
+    overflow-x: auto;
+}
+
+.assistant-message .message-content th,
+.assistant-message .message-content td {
+    border: 1px solid #dce4e0;
+    padding: 10px;
+    text-align: left;
+}
+
+.assistant-message .message-content th {
+    background: #eaf3ef;
+    color: #173f35;
+}
+
+.assistant-message .message-content a {
+    color: #16845d;
+    text-decoration: underline;
+}
+
+.assistant-message .message-content hr {
+    border: 0;
+    border-top: 1px solid #dce4e0;
+    margin: 18px 0;
+}

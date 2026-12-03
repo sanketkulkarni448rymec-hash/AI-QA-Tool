@@ -25,8 +25,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const content = document.createElement("div");
         content.className = "message-content";
 
-        // textContent prevents HTML injection
-        content.textContent = text;
+        // Format Gemini response without changing user messages
+        if (role === "assistant") {
+            content.innerHTML = formatAIResponse(text);
+        } else {
+            content.textContent = text;
+        }
 
         messageDiv.appendChild(content);
         chatMessages.appendChild(messageDiv);

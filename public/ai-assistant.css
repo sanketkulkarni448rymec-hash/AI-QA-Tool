@@ -1,8 +1,10 @@
 
 /* ==========================================
    AI ASSISTANT - PREMIUM CHAT INTERFACE
-   Separate stylesheet - AI QA Tool
+   QUALIAI DESIGN
 ========================================== */
+
+/* GENERAL */
 
 * {
     box-sizing: border-box;
@@ -163,7 +165,9 @@
     transform: translateY(-2px);
 }
 
-/* INPUT AREA */
+/* ==========================================
+   AI CHAT INPUT AREA
+========================================== */
 
 .chat-input-area {
     width: 100%;
@@ -172,55 +176,97 @@
     padding: 15px 25px 10px;
 }
 
+/* INPUT CONTAINER */
+
 .chat-input-wrapper {
     display: flex;
     align-items: flex-end;
     gap: 12px;
     padding: 12px;
-    border: 1px solid #dce5df;
-    border-radius: 13px;
-    background: #ffffff;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+
+    background: #edf7f0;
+    border: 2px solid #91bfa0;
+    border-radius: 15px;
+
+    box-shadow: 0 4px 14px rgba(23, 97, 61, 0.10);
+
+    transition: all 0.25s ease;
 }
+
+/* INPUT FOCUS HIGHLIGHT */
+
+.chat-input-wrapper:focus-within {
+    background: #ffffff;
+    border-color: #17613d;
+
+    box-shadow:
+        0 0 0 4px rgba(23, 97, 61, 0.13),
+        0 5px 18px rgba(23, 97, 61, 0.10);
+}
+
+/* TEXT INPUT */
 
 #chatInput {
     flex: 1;
     min-height: 45px;
     max-height: 150px;
+
     padding: 12px;
+
     border: none;
     outline: none;
     resize: vertical;
+
     background: transparent;
     color: #26332d;
+
     font-family: inherit;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: 0.2s ease;
 }
 
 #chatInput::placeholder {
-    color: #9aa69f;
+    color: #718b79;
+    opacity: 1;
 }
+
+#chatInput:focus {
+    outline: none;
+}
+
+/* SEND BUTTON */
 
 #sendChatBtn {
     min-width: 85px;
     padding: 12px 18px;
+
     border: none;
     border-radius: 9px;
+
     background: #17613d;
     color: #ffffff;
+
     font-size: 13px;
     font-weight: 600;
+
     cursor: pointer;
+
+    box-shadow: 0 2px 7px rgba(23, 97, 61, 0.18);
+
     transition: 0.2s ease;
 }
 
 #sendChatBtn:hover {
     background: #10482d;
+    transform: translateY(-1px);
 }
 
 #sendChatBtn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+    transform: none;
 }
 
 /* FOOTER */
@@ -243,7 +289,13 @@
     border-radius: 10px;
 }
 
-/* RESPONSIVE DESIGN */
+#chatMessages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
 
 @media (max-width: 768px) {
 
@@ -277,5 +329,19 @@
 
     .chat-input-area {
         padding: 12px;
+    }
+
+    .chat-input-wrapper {
+        gap: 8px;
+        padding: 9px;
+    }
+
+    #chatInput {
+        font-size: 14px;
+    }
+
+    #sendChatBtn {
+        min-width: 70px;
+        padding: 11px 13px;
     }
 }

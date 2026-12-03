@@ -8,6 +8,7 @@
     <title>AI Assistant</title>
 
     <link rel="stylesheet" href="ai-assistant.css">
+    <link rel="stylesheet" href="ai-response.css">
 </head>
 
 <body>
@@ -74,7 +75,8 @@
 
 
             <!-- INPUT AREA -->
-            <div class="chat-input-container">
+         <div class="chat-input-area">
+    <div class="chat-input-wrapper">
 
                 <textarea
                     id="chatInput"
@@ -98,7 +100,14 @@
 
 
     <!-- SEPARATE AI ASSISTANT JAVASCRIPT -->
-    <script src="ai-assistant.js"></script>
+    <link rel="stylesheet" href="ai-response.css">
+
+<script src="ai-response.js"></script>
+<script src="ai-assistant.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+<script src="ai-response.js"></script>
+<script src="ai-assistant.js"></script>
 
 </body>
 </html>
