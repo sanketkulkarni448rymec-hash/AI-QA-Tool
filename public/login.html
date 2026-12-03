@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | QualiAI</title>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <div class="login-page">
+
+        <!-- LEFT BRANDING SECTION -->
+        <div class="branding-section">
+
+            <div class="brand-logo">
+                <div class="logo-icon">Q</div>
+                <span>QualiAI</span>
+            </div>
+
+            <div class="branding-content">
+
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    AI-POWERED QUALITY ENGINEERING
+                </div>
+
+                <h1>
+                    Smarter Testing.<br>
+                    <span>Better Quality.</span>
+                </h1>
+
+                <p>
+                    Your intelligent QA workspace for test case
+                    generation, evidence management and AI-powered
+                    testing assistance.
+                </p>
+
+                <div class="feature-list">
+
+                    <div class="feature">
+                        <span class="feature-icon">✦</span>
+                        <span>AI-Powered Test Case Generation</span>
+                    </div>
+
+                    <div class="feature">
+                        <span class="feature-icon">◈</span>
+                        <span>Smart Evidence Management</span>
+                    </div>
+
+                    <div class="feature">
+                        <span class="feature-icon">⌘</span>
+                        <span>Intelligent QA Co-Pilot</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="branding-footer">
+                © 2026 QualiAI. All rights reserved.
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT LOGIN SECTION -->
+        <div class="login-section">
+
+            <div class="login-card">
+
+                <div class="mobile-logo">
+                    <div class="logo-icon">Q</div>
+                    <span>QualiAI</span>
+                </div>
+
+                <div class="welcome-label">WELCOME BACK</div>
+
+                <h2>Sign in to your account</h2>
+
+                <p class="login-subtitle">
+                    Enter your credentials to access your workspace.
+                </p>
+
+
+                <form id="loginForm">
+
+                    <!-- EMAIL -->
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉</span>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email address"
+                                autocomplete="username"
+                                required>
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="input-wrapper">
+                            <span class="input-icon">♙</span>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required>
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="password-toggle"
+                                aria-label="Show password">
+                                Show
+                            </button>
+                        </div>
+
+                    </div>
+
+
+                    <!-- ERROR / STATUS MESSAGE -->
+                    <div
+                        id="loginMessage"
+                        class="login-message"
+                        role="alert"
+                        aria-live="polite">
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+                    <button
+                        type="submit"
+                        id="loginButton"
+                        class="login-button">
+
+                        <span id="loginButtonText">Sign In</span>
+                        <span class="button-arrow">→</span>
+
+                    </button>
+
+                </form>
+
+
+                <div class="security-note">
+                    <span>🔒</span>
+                    Secure access to your private QA workspace
+                </div>
+
+                <div class="admin-note">
+                    Account access is managed by your administrator.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="login.js"></script>
+
+</body>
+</html>

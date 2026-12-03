@@ -4,6 +4,7 @@ import ExcelJS from "exceljs";
 import multer from "multer";
 import cors from "cors";
 import path from "node:path";
+
 import {
     mkdirSync,
     existsSync,
@@ -11,6 +12,7 @@ import {
     writeFileSync,
     unlinkSync
 } from "node:fs";
+
 import { randomUUID } from "node:crypto";
 
 import {
@@ -25,6 +27,8 @@ import {
 import sharp from "sharp";
 
 import { generateTestCases } from "./testGenerator.js";
+import chatRoutes from "./src/aiAssistant/chatRoutes.js";
+import authRoutes from "./src/auth/authRoutes.js";
 
 
 // ==================================================
@@ -35,6 +39,12 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: "10mb" }));
+
+// Authentication routes
+app.use("/api/auth", authRoutes);
+
+// AI Co-Pilot routes
+app.use("/api/chat", chatRoutes);
 
 app.use(cors({
     origin: [
@@ -1004,5 +1014,5 @@ app.use((
 // ==================================================
 
 app.listen(PORT, () => {
-    console.log(`AI QA Tool running at http://localhost:${PORT}`);
+    console.log(`QualiAI running at http://localhost:${PORT}`);
 });

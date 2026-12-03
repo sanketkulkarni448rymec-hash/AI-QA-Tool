@@ -17,13 +17,18 @@
         <!-- LEFT MENU BAR -->
         <aside class="sidebar">
 
-            <h2>AI QA Tool</h2>
+            <h2>QualiAI</h2>
 
             <nav>
-
+ <button
+                   id="aiAssistantNavBtn"
+                   class="nav-btn"
+               type="button">
+                AI Co-Pilot
+                  </button>
                 <button
                     id="generatorNavBtn"
-                    class="nav-btn active"
+                    class="nav-btn"
                     type="button">
                     Test Case Generator
                 </button>
@@ -34,8 +39,38 @@
                     type="button">
                     Evidence Management
                 </button>
+                   <button
+                    id="BugAnalyzeNavBtn"
+                    class="nav-btn"
+                    type="button">
+                    Bug Analyze
+                </button>
+                   <button
+                    id="TestPlanNavBtn"
+                    class="nav-btn"
+                    type="button">
+                    Test Plan Generator
+                </button>
+                  <button
+                    id="AutomationNavBtn"
+                    class="nav-btn"
+                    type="button">
+                    Automation Assistant
+                </button>
+               
+               
+               
 
             </nav>
+    <!-- LOGOUT BUTTON -->
+            <div class="sidebar-logout">
+                <button
+                    id="logoutBtn"
+                    class="nav-btn"
+                    type="button">
+                    Logout
+                </button>
+            </div>
 
         </aside>
 
@@ -258,7 +293,18 @@
                 </div>
 
             </section>
+<!-- =================================
+     AI ASSISTANT
+================================== -->
 
+<section
+    id="aiAssistantSection"
+    class="content-section"
+    style="display:none;">
+
+    <div id="aiAssistantContainer"></div>
+
+</section>
         </main>
 
     </div>
@@ -266,6 +312,7 @@
 
     <!-- JAVASCRIPT -->
     <script src="script.js"></script>
+    <script src="ai-assistant-integration.js"></script>
 
 </body>
 </html>

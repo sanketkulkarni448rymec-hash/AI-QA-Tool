@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Assistant</title>
+
+    <link rel="stylesheet" href="ai-assistant.css">
+</head>
+
+<body>
+
+    <div class="ai-assistant-container">
+
+        <!-- HEADER -->
+        <div class="ai-assistant-header">
+            <div>
+                <h2>AI Assistant</h2>
+                <p>
+                    Your intelligent assistant for programming,
+                    development, debugging and software testing.
+                </p>
+            </div>
+
+            <button id="newChatBtn" type="button">
+                + New Chat
+            </button>
+        </div>
+
+
+        <!-- CHAT AREA -->
+        <div class="ai-chat-window">
+
+            <div id="chatMessages" class="chat-messages">
+
+                <div class="welcome-screen" id="welcomeScreen">
+
+                    <div class="welcome-icon">
+                        AI
+                    </div>
+
+                    <h2>How can I help you today?</h2>
+
+                    <p>
+                        Ask questions, solve coding problems,
+                        debug errors or explore software testing.
+                    </p>
+
+                    <div class="suggestion-container">
+
+                        <button class="suggestion-btn" data-prompt="Help me write JavaScript code">
+                            Write code
+                        </button>
+
+                        <button class="suggestion-btn" data-prompt="Help me debug a programming error">
+                            Debug an error
+                        </button>
+
+                        <button class="suggestion-btn" data-prompt="Explain software testing concepts">
+                            Software testing
+                        </button>
+
+                        <button class="suggestion-btn" data-prompt="Help me understand an API integration">
+                            API integration
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INPUT AREA -->
+            <div class="chat-input-container">
+
+                <textarea
+                    id="chatInput"
+                    rows="1"
+                    placeholder="Message AI Assistant...">
+                </textarea>
+
+                <button id="sendChatBtn" type="button">
+                    Send
+                </button>
+
+            </div>
+
+            <div class="chat-footer">
+                AI-generated responses may need verification.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SEPARATE AI ASSISTANT JAVASCRIPT -->
+    <script src="ai-assistant.js"></script>
+
+</body>
+</html>

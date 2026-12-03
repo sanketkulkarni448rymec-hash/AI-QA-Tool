@@ -4,3 +4,6 @@ dist/
 .env
 .env.*
 !.env.example
+uploads/
+public_backup/
+public/index_before_ai_integration.html

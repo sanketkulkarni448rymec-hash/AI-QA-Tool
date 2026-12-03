@@ -1,0 +1,630 @@
+
+/* ==========================================
+   AI QA TOOL - CBRE INSPIRED DESIGN
+========================================== */
+
+/* GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f6f5;
+    color: #333333;
+    font-size: 14px;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* ==========================================
+   LEFT SIDEBAR
+========================================== */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: #263b35;
+    color: #ffffff;
+    padding: 25px 15px;
+}
+
+.sidebar h2 {
+    margin: 0 0 30px;
+    text-align: left;
+    padding: 0 10px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-btn {
+    width: 100%;
+    padding: 13px 14px;
+    border: none;
+    border-left: 3px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: #e5eae7;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.nav-btn:hover {
+    background: #354d44;
+    color: #ffffff;
+}
+
+.nav-btn.active {
+    background: #3f5c4e;
+    border-left-color: #70ad47;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+.content-section {
+    width: 100%;
+}
+
+h1 {
+    color: #263b35;
+    font-size: 26px;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+.content-section > p {
+    color: #666666;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   PANELS
+========================================== */
+
+.panel {
+    background: #ffffff;
+    padding: 25px;
+    margin-top: 22px;
+    border-radius: 5px;
+    border: 1px solid #dedede;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.panel h3 {
+    margin-top: 0;
+    color: #263b35;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   FORM ELEMENTS
+========================================== */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #444444;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #c8ceca;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #ffffff;
+    color: #333333;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #70ad47;
+    box-shadow: 0 0 0 2px rgba(112, 173, 71, 0.12);
+}
+
+.form-group small {
+    display: block;
+    margin-top: 6px;
+    color: #777777;
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.primary-btn,
+.success-btn,
+.secondary-btn {
+    border: none;
+    border-radius: 4px;
+    padding: 11px 19px;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.primary-btn {
+    background: #527f3d;
+}
+
+.primary-btn:hover {
+    background: #416b30;
+}
+
+.success-btn {
+    background: #527f3d;
+}
+
+.success-btn:hover {
+    background: #416b30;
+}
+
+.secondary-btn {
+    background: #59665f;
+}
+
+.secondary-btn:hover {
+    background: #414c46;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   TEST CASE GENERATOR
+========================================== */
+
+.generated-test-cases {
+    margin-top: 25px;
+}
+
+.test-case-count {
+    background: #edf4e9;
+    color: #416b30;
+    padding: 7px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.test-case-card {
+    background: #ffffff;
+    border: 1px solid #dce2dd;
+    border-left: 4px solid #70ad47;
+    border-radius: 5px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.test-case-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.test-case-heading h4 {
+    margin: 0;
+    color: #263b35;
+    font-size: 16px;
+}
+
+.test-case-id {
+    display: inline-block;
+    background: #edf4e9;
+    color: #416b30;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.test-case-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.test-case-field {
+    padding: 10px 12px;
+    background: #f8f9f8;
+    border-radius: 4px;
+    border: 1px solid #e8ece9;
+}
+
+.test-case-field strong {
+    display: block;
+    color: #263b35;
+    margin-bottom: 6px;
+}
+
+.test-case-field p {
+    margin: 0;
+    color: #555555;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.test-case-field ol {
+    margin: 5px 0 0;
+    padding-left: 22px;
+    color: #555555;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.error-message {
+    color: #b83b3b;
+    background: #fff0f0;
+    padding: 12px;
+    border-radius: 4px;
+    border: 1px solid #f0caca;
+}
+
+
+/* ==========================================
+   EXCEL EXPORT
+========================================== */
+
+#exportActions {
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #e0e4e1;
+}
+
+#downloadExcelBtn {
+    margin-top: 0;
+}
+
+
+/* ==========================================
+   EVIDENCE MANAGEMENT
+========================================== */
+
+.evidence-item {
+    background: #ffffff;
+    border: 1px solid #dedede;
+    border-radius: 5px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.evidence-item h3,
+.evidence-item h4 {
+    color: #263b35;
+    margin-top: 0;
+    font-size: 16px;
+}
+
+.evidence-item p {
+    color: #666666;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   SELECTED EVIDENCE FILES
+========================================== */
+
+.selected-evidence-container {
+    margin: 20px 0;
+}
+
+.selected-evidence-container h3 {
+    color: #263b35;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.selected-file-card {
+    background: #f8f9f8;
+    border: 1px solid #dce2dd;
+    border-left: 4px solid #70ad47;
+    border-radius: 5px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.selected-file-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+.selected-file-heading strong {
+    color: #263b35;
+}
+
+.selected-file-heading span {
+    color: #527f3d;
+    overflow-wrap: anywhere;
+}
+
+.selected-file-card .form-group {
+    margin-bottom: 0;
+}
+
+.selected-file-card textarea {
+    background: #ffffff;
+}
+
+.file-description-input {
+    min-height: 65px;
+}
+
+
+/* ==========================================
+   EVIDENCE FILE LIST
+========================================== */
+
+.evidence-files {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.evidence-file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #f8f9f8;
+    border: 1px solid #e0e4e1;
+    padding: 14px;
+    border-radius: 4px;
+}
+
+.evidence-file-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 150px;
+    overflow-wrap: anywhere;
+}
+
+.evidence-file-name {
+    color: #333333;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.evidence-file-description {
+    font-size: 13px;
+    color: #777777;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   VIEW, DOWNLOAD AND DELETE BUTTONS
+========================================== */
+
+.evidence-file-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.evidence-view-btn,
+.evidence-download-btn,
+.evidence-delete-btn {
+    display: inline-block;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 4px;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.2s ease;
+}
+
+.evidence-view-btn {
+    background: #527f3d;
+}
+
+.evidence-view-btn:hover {
+    background: #416b30;
+}
+
+.evidence-download-btn {
+    background: #59665f;
+}
+
+.evidence-download-btn:hover {
+    background: #414c46;
+}
+
+.evidence-delete-btn {
+    background: #b83b3b;
+}
+
+.evidence-delete-btn:hover {
+    background: #942d2d;
+}
+
+
+/* ==========================================
+   WORD DOCUMENT DOWNLOAD
+========================================== */
+
+.evidence-record-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #e0e4e1;
+}
+
+.evidence-word-btn {
+    border: none;
+    border-radius: 4px;
+    padding: 11px 18px;
+    background: #315b87;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.evidence-word-btn:hover {
+    background: #24466b;
+}
+
+
+/* ==========================================
+   DISABLED BUTTONS
+========================================== */
+
+.evidence-delete-btn:disabled,
+.evidence-word-btn:disabled,
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   UPLOAD STATUS
+========================================== */
+
+#evidenceResult {
+    margin-top: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   EVIDENCE HEADER
+========================================== */
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 700px) {
+
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 18px 15px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        flex-direction: column;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .evidence-file-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .evidence-file-actions {
+        width: 100%;
+    }
+
+    .evidence-file-actions a,
+    .evidence-file-actions button {
+        flex: 1;
+    }
+
+    .evidence-record-actions {
+        flex-direction: column;
+    }
+
+    .evidence-word-btn {
+        width: 100%;
+    }
+
+    .test-case-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

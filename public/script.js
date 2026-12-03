@@ -898,3 +898,41 @@ refreshEvidenceBtn?.addEventListener("click", () => {
 // ==================================================
 
 loadEvidence();
+// ==================================================
+// 22. LOGOUT FUNCTIONALITY
+// ==================================================
+
+const logoutBtn = document.getElementById("logoutBtn");
+
+logoutBtn?.addEventListener("click", async () => {
+
+    const confirmed = confirm("Are you sure you want to log out?");
+
+    if (!confirmed) return;
+
+    try {
+        logoutBtn.disabled = true;
+        logoutBtn.textContent = "Logging out...";
+
+        const response = await fetch("/api/auth/logout", {
+            method: "POST",
+            credentials: "same-origin"
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+            window.location.replace("/login.html");
+        } else {
+            throw new Error(data.message || "Logout failed.");
+        }
+
+    } catch (error) {
+        alert(error.message);
+
+        logoutBtn.disabled = false;
+        logoutBtn.textContent = "Logout";
+    }
+
+});
+
