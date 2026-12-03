@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             if (response.ok) {
-                window.location.replace("/index.html");
+                window.location.replace("/dashboard.html");
             }
 
         } catch (error) {
@@ -130,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
             loginButtonText.textContent = "Welcome!";
 
             // Open the existing QualiAI dashboard.
-            window.location.replace("/index.html");
+            window.location.replace("/dashboard.html");
 
         } catch (error) {
 

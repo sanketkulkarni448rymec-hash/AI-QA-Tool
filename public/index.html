@@ -8,6 +8,181 @@
     <title>AI QA Tool</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <!-- DASHBOARD-MATCHING SIDEBAR DESIGN -->
+    <style>
+        .app-container > .sidebar {
+            width: 255px;
+            min-width: 255px;
+            min-height: 100vh;
+            background: #012A2D;
+            color: #FFFFFF;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            box-sizing: border-box;
+        }
+
+        .app-container > .sidebar .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 38px;
+        }
+
+        .app-container > .sidebar .brand-icon {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            border-radius: 11px;
+            background: #17E88F;
+            color: #012A2D;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .app-container > .sidebar .brand h2 {
+            color: #FFFFFF;
+            font-size: 23px;
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+
+        .app-container > .sidebar .brand span {
+            display: block;
+            font-size: 9px;
+            letter-spacing: 1.3px;
+            color: #B6CCDD;
+            margin-top: 3px;
+        }
+
+        .app-container > .sidebar .menu-label {
+            color: #A8C5B9;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 12px 14px;
+        }
+
+        .app-container > .sidebar .navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .app-container > .sidebar .nav-item {
+            width: 100%;
+            min-height: 43px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #D1DFD9;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            text-align: left;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .app-container > .sidebar .nav-item span {
+            font-size: 19px;
+            width: 21px;
+            min-width: 21px;
+            text-align: center;
+        }
+
+        .app-container > .sidebar .nav-item:hover {
+            background: rgba(255, 255, 255, 0.09);
+            color: #FFFFFF;
+        }
+
+        .app-container > .sidebar .nav-item.active {
+            background: rgba(23, 232, 143, 0.12);
+            color: #17E88F;
+            font-weight: 600;
+            border-left: 3px solid #17E88F;
+        }
+
+        .app-container > .sidebar .sidebar-bottom {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* TOP RIGHT USER INFORMATION */
+        .main-topbar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            width: 100%;
+            padding: 15px 25px;
+            box-sizing: border-box;
+        }
+
+        .topbar-user {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 5px;
+            text-align: right;
+        }
+
+        .topbar-user .user-email {
+            color: #003F2D;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .topbar-user .user-role {
+            color: #16865C;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        @media (max-width: 760px) {
+            .app-container > .sidebar {
+                width: 100%;
+                min-width: 0;
+                min-height: auto;
+                padding: 17px;
+            }
+
+            .app-container > .sidebar .brand {
+                padding-bottom: 18px;
+            }
+
+            .app-container > .sidebar .navigation {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .app-container > .sidebar .nav-item {
+                width: auto;
+                padding: 10px;
+                font-size: 11px;
+            }
+
+            .app-container > .sidebar .sidebar-bottom {
+                margin-top: 15px;
+                padding-top: 12px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -17,72 +192,76 @@
         <!-- LEFT MENU BAR -->
         <aside class="sidebar">
 
-            <h2>QualiAI</h2>
+            <div class="brand">
+                <div class="brand-icon">Q</div>
+                <div>
+                    <h2>QualiAI</h2>
+                    <span>QUALITY INTELLIGENCE</span>
+                </div>
+            </div>
 
-            <nav>
- <button
-                   id="aiAssistantNavBtn"
-                   class="nav-btn"
-               type="button">
-                AI Co-Pilot
-                  </button>
-                <button
-                    id="generatorNavBtn"
-                    class="nav-btn"
-                    type="button">
-                    Test Case Generator
+            <div class="menu-label">WORKSPACE</div>
+
+            <nav class="navigation">
+
+                <a href="dashboard.html" class="nav-item">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <button id="generatorNavBtn"
+                    class="nav-item nav-btn active" type="button">
+                    <span>▤</span> Test Case Generator
                 </button>
 
-                <button
-                    id="evidenceNavBtn"
-                    class="nav-btn"
-                    type="button">
-                    Evidence Management
+                <button id="evidenceNavBtn"
+                    class="nav-item nav-btn" type="button">
+                    <span>▧</span> Evidence Management
                 </button>
-                   <button
-                    id="BugAnalyzeNavBtn"
-                    class="nav-btn"
-                    type="button">
-                    Bug Analyze
+
+                <button id="aiAssistantNavBtn"
+                    class="nav-item nav-btn" type="button">
+                    <span>✧</span> AI Co-Pilot
                 </button>
-                   <button
-                    id="TestPlanNavBtn"
-                    class="nav-btn"
-                    type="button">
-                    Test Plan Generator
+
+                <button id="BugAnalyzeNavBtn"
+                    class="nav-item nav-btn" type="button">
+                    <span>⌕</span> Bug Analyze
                 </button>
-                  <button
-                    id="AutomationNavBtn"
-                    class="nav-btn"
-                    type="button">
-                    Automation Assistant
+
+                <button id="TestPlanNavBtn"
+                    class="nav-item nav-btn" type="button">
+                    <span>▧</span> Test Plan Generator
                 </button>
-               
-               
-               
+
+                <button id="AutomationNavBtn"
+                    class="nav-item nav-btn" type="button">
+                    <span>⚙</span> Automation Assistant
+                </button>
 
             </nav>
-    <!-- LOGOUT BUTTON -->
-            <div class="sidebar-logout">
-                <button
-                    id="logoutBtn"
-                    class="nav-btn"
-                    type="button">
-                    Logout
+
+            <div class="sidebar-bottom">
+
+                <button id="logoutBtn"
+                    class="nav-item nav-btn" type="button">
+                    <span>↪</span> Logout
                 </button>
+
             </div>
 
         </aside>
 
-
         <!-- MAIN CONTENT -->
         <main class="main-content">
 
+            <div class="main-topbar">
+                <div class="topbar-user" id="sidebarUser">
+                    <span class="user-email">Loading user...</span>
+                    <span class="user-role"></span>
+                </div>
+            </div>
 
-            <!-- =================================
-                 TEST CASE GENERATOR
-            ================================== -->
-
+            <!-- TEST CASE GENERATOR -->
             <section id="generatorSection" class="content-section">
 
                 <h1>Test Case Generator</h1>
@@ -97,58 +276,33 @@
                     <h3>Enter Requirement</h3>
 
                     <div class="form-group">
-
                         <label for="requirement">
                             Requirement / Acceptance Criteria
                         </label>
 
-                        <textarea
-                            id="requirement"
-                            rows="7"
+                        <textarea id="requirement" rows="7"
                             placeholder="Enter your requirement or acceptance criteria here..."></textarea>
-
                     </div>
 
-                    <button
-                        id="generateBtn"
-                        class="primary-btn"
-                        type="button">
+                    <button id="generateBtn" class="primary-btn" type="button">
                         Generate Test Cases
                     </button>
 
-
-                    <!-- HUMAN-READABLE TEST CASE RESULTS -->
-
                     <div id="result" aria-live="polite"></div>
 
-
-                    <!-- EXPORT ALL TEST CASES -->
-
                     <div id="exportActions" style="display:none;">
-
-                        <button
-                            id="downloadExcelBtn"
-                            class="success-btn"
-                            type="button">
+                        <button id="downloadExcelBtn"
+                            class="success-btn" type="button">
                             Export All Test Cases to Excel
                         </button>
-
                     </div>
 
                 </div>
-
             </section>
 
-
-
-            <!-- =================================
-                 EVIDENCE MANAGEMENT
-            ================================== -->
-
-            <section
-                id="evidenceSection"
-                class="content-section"
-                style="display:none;">
+            <!-- EVIDENCE MANAGEMENT -->
+            <section id="evidenceSection"
+                class="content-section" style="display:none;">
 
                 <h1>Evidence Management</h1>
 
@@ -156,163 +310,88 @@
                     Upload, manage, view and download test execution evidence.
                 </p>
 
-
-                <!-- UPLOAD EVIDENCE -->
-
                 <div class="panel">
 
                     <h3>Upload Evidence</h3>
 
-
-                    <!-- EVIDENCE TITLE -->
-
                     <div class="form-group">
-
-                        <label for="evidenceTitle">
-                            Evidence Title
-                        </label>
-
-                        <input
-                            type="text"
-                            id="evidenceTitle"
-                            placeholder="Enter evidence title"
-                            required>
-
+                        <label for="evidenceTitle">Evidence Title</label>
+                        <input type="text" id="evidenceTitle"
+                            placeholder="Enter evidence title" required>
                     </div>
 
-
-                    <!-- TEST CASE ID -->
-
                     <div class="form-group">
-
-                        <label for="testCaseId">
-                            Test Case ID
-                        </label>
-
-                        <input
-                            type="text"
-                            id="testCaseId"
-                            placeholder="Enter test case ID"
-                            required>
-
+                        <label for="testCaseId">Test Case ID</label>
+                        <input type="text" id="testCaseId"
+                            placeholder="Enter test case ID" required>
                     </div>
 
-
-                    <!-- GENERAL DESCRIPTION -->
-
                     <div class="form-group">
-
                         <label for="evidenceDescription">
                             Overall Evidence Description
                         </label>
 
-                        <textarea
-                            id="evidenceDescription"
-                            rows="4"
+                        <textarea id="evidenceDescription" rows="4"
                             placeholder="Enter overall evidence description"></textarea>
-
                     </div>
 
-
-                    <!-- FILE SELECTION -->
-
                     <div class="form-group">
+                        <label for="evidenceFile">Select Evidence Files</label>
 
-                        <label for="evidenceFile">
-                            Select Evidence Files
-                        </label>
-
-                        <input
-                            type="file"
-                            id="evidenceFile"
-                            multiple
+                        <input type="file" id="evidenceFile" multiple
                             accept=".png,.jpg,.jpeg,.webp,.gif,.pdf,.txt,.log,.csv,.doc,.docx,.mp4">
 
                         <small>
                             Select up to 10 files at a time.
                             Each file can have its own description.
                         </small>
-
                     </div>
-
-
-                    <!-- SELECTED FILES AND INDIVIDUAL DESCRIPTIONS -->
 
                     <div id="selectedFiles"></div>
 
-
-                    <!-- UPLOAD BUTTON -->
-
-                    <button
-                        id="uploadEvidenceBtn"
-                        class="primary-btn"
-                        type="button">
+                    <button id="uploadEvidenceBtn"
+                        class="primary-btn" type="button">
                         Upload Evidence
                     </button>
 
-
-                    <!-- UPLOAD STATUS -->
-
-                    <div
-                        id="evidenceResult"
-                        aria-live="polite">
-                    </div>
+                    <div id="evidenceResult" aria-live="polite"></div>
 
                 </div>
-
-
-
-                <!-- =================================
-                     UPLOADED EVIDENCE RECORDS
-                ================================== -->
 
                 <div class="panel">
 
                     <div class="section-header">
-
                         <h3>Uploaded Evidence Records</h3>
 
-                        <button
-                            id="refreshEvidenceBtn"
-                            class="secondary-btn"
-                            type="button">
+                        <button id="refreshEvidenceBtn"
+                            class="secondary-btn" type="button">
                             Refresh
                         </button>
-
                     </div>
 
-
-                    <!-- EVIDENCE LIST -->
-
                     <div id="evidenceList">
-
                         <p>Loading evidence records...</p>
-
                     </div>
 
                 </div>
+            </section>
+
+            <!-- AI ASSISTANT -->
+            <section id="aiAssistantSection"
+                class="content-section" style="display:none;">
+
+                <div id="aiAssistantContainer"></div>
 
             </section>
-<!-- =================================
-     AI ASSISTANT
-================================== -->
 
-<section
-    id="aiAssistantSection"
-    class="content-section"
-    style="display:none;">
-
-    <div id="aiAssistantContainer"></div>
-
-</section>
         </main>
 
     </div>
 
-
     <!-- JAVASCRIPT -->
     <script src="script.js"></script>
     <script src="ai-assistant-integration.js"></script>
+    <script src="user-session.js"></script>
 
 </body>
 </html>

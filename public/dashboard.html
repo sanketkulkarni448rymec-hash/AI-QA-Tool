@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QualiAI | Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">Q</div>
+                <div>
+                    <h2>QualiAI</h2>
+                    <span>QUALITY INTELLIGENCE</span>
+                </div>
+            </div>
+
+            <div class="menu-label">WORKSPACE</div>
+
+            <nav class="navigation">
+                <a href="dashboard.html" class="nav-item active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="index.html" class="nav-item">
+                    <span>▤</span> Test Case Generator
+                </a>
+
+                <a href="#" class="nav-item" id="evidenceLink">
+                    <span>▧</span> Evidence Management
+                </a>
+
+                <a href="ai-assistant.html" class="nav-item">
+                    <span>✧</span> AI Co-Pilot
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-item">
+                    <span>⚙</span> Settings
+                </a>
+
+                <a href="login.html" class="nav-item" id="logoutLink">
+                    <span>↪</span> Logout
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your Quality Intelligence workspace.</p>
+                </div>
+
+                
+
+            </header>
+
+            <!-- WELCOME BANNER -->
+            <section class="welcome-banner">
+
+                <div>
+                    <span class="eyebrow">
+                        QUALITY INTELLIGENCE PLATFORM
+                    </span>
+
+                    <h2>Welcome back!</h2>
+
+                    <p>
+                        Your quality assurance workspace is ready.
+                        Let's make testing smarter.
+                    </p>
+                </div>
+
+                <div class="welcome-mark">Q</div>
+
+            </section>
+
+            <!-- OVERVIEW -->
+            <section class="section-heading">
+
+                <div>
+                    <h2>Overview</h2>
+                    <p>Your testing activity at a glance.</p>
+                </div>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">▤</div>
+                    <p>Total Test Cases</p>
+                    <h3 id="totalTests">--</h3>
+                    <span>Test case records</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Passed</p>
+                    <h3 id="passedTests">--</h3>
+                    <span>Successful tests</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon red">✕</div>
+                    <p>Failed</p>
+                    <h3 id="failedTests">--</h3>
+                    <span>Tests requiring attention</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">◈</div>
+                    <p>AI Assistance</p>
+                    <h3>Active</h3>
+                    <span>AI Co-Pilot available</span>
+                </article>
+
+            </section>
+
+            <!-- QUICK ACTIONS AND ACTIVITY -->
+            <section class="content-grid">
+
+                <article class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Quick Actions</h2>
+                            <p>Get started with your QA activities.</p>
+                        </div>
+                    </div>
+
+                    <a class="action-card" href="index.html">
+
+                        <div class="action-icon">▤</div>
+
+                        <div>
+                            <strong>Generate Test Cases</strong>
+                            <p>Create test cases using AI.</p>
+                        </div>
+
+                        <span>→</span>
+
+                    </a>
+
+                    <a class="action-card" href="ai-assistant.html">
+
+                        <div class="action-icon">✧</div>
+
+                        <div>
+                            <strong>Open AI Co-Pilot</strong>
+                            <p>Get intelligent QA assistance.</p>
+                        </div>
+
+                        <span>→</span>
+
+                    </a>
+
+                    <a class="action-card" href="#" id="evidenceAction">
+
+                        <div class="action-icon">▧</div>
+
+                        <div>
+                            <strong>Manage Evidence</strong>
+                            <p>Access your testing evidence.</p>
+                        </div>
+
+                        <span>→</span>
+
+                    </a>
+
+                </article>
+
+                <!-- RECENT ACTIVITY -->
+                <article class="panel activity-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Recent Activity</h2>
+                            <p>Your workspace updates.</p>
+                        </div>
+                    </div>
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">◷</div>
+
+                        <strong>Activity will appear here</strong>
+
+                        <p>
+                            Your recent QA activities will be displayed here.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer>
+                <span>QualiAI · Quality Intelligence Platform</span>
+                <span>Enterprise QA Workspace</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

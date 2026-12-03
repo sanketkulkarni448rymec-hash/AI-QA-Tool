@@ -1,0 +1,570 @@
+
+/* =========================================
+   QUALIAI - ENTERPRISE DASHBOARD
+   CBRE-INSPIRED CORPORATE THEME
+========================================= */
+
+:root {
+    --primary: #003F2D;
+    --primary-dark: #012A2D;
+    --accent: #17E88F;
+    --background: #F4F7F5;
+    --white: #FFFFFF;
+    --text: #243447;
+    --muted: #71817D;
+    --border: #E2E9E5;
+
+    --green: #16865C;
+    --red: #D64545;
+    --purple: #538184;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 255px;
+    min-height: 100vh;
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 38px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    background: var(--accent);
+    color: var(--primary-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.brand h2 {
+    font-size: 23px;
+    letter-spacing: -0.5px;
+}
+
+.brand span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    color: #B6CCDD;
+    margin-top: 3px;
+}
+
+.menu-label {
+    color: #A8C5B9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0 12px 14px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border-radius: 8px;
+    color: #D1DFD9;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.nav-item span {
+    font-size: 19px;
+    width: 21px;
+    text-align: center;
+}
+
+.nav-item:hover {
+    background: rgba(255,255,255,0.09);
+    color: var(--white);
+}
+
+.nav-item.active {
+    background: rgba(23, 232, 143, 0.12);
+    color: var(--accent);
+    font-weight: 600;
+    border-left: 3px solid var(--accent);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 32px 38px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 20px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-avatar {
+    width: 43px;
+    height: 43px;
+    background: #DDECE4;
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.profile strong {
+    display: block;
+    font-size: 13px;
+}
+
+.profile span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+/* =========================================
+   WELCOME BANNER
+========================================= */
+
+.welcome-banner {
+    min-height: 190px;
+    background: linear-gradient(115deg, #003F2D, #012A2D);
+    color: var(--white);
+    padding: 35px 40px;
+    border-radius: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 34px;
+}
+
+.eyebrow {
+    color: #A9EACB;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.welcome-banner h2 {
+    font-size: 29px;
+    margin-top: 13px;
+    margin-bottom: 8px;
+}
+
+.welcome-banner p {
+    color: #D7EAE0;
+    font-size: 13px;
+}
+
+.welcome-mark {
+    width: 145px;
+    height: 145px;
+    border: 18px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 65px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.35);
+    margin-right: 35px;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h2,
+.panel-heading h2 {
+    font-size: 18px;
+    color: var(--primary-dark);
+}
+
+.section-heading p,
+.panel-heading p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 22px;
+    min-width: 0;
+    box-shadow: 0 3px 12px rgba(25,50,40,0.035);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(25,50,40,0.08);
+}
+
+.stat-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.stat-icon.blue {
+    background: #E3F1EB;
+    color: #006B48;
+}
+
+.stat-icon.green {
+    background: #E5F5ED;
+    color: var(--green);
+}
+
+.stat-icon.red {
+    background: #FCEBEC;
+    color: var(--red);
+}
+
+.stat-icon.purple {
+    background: #E8F0EC;
+    color: var(--purple);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.stat-card h3 {
+    font-size: 27px;
+    margin: 9px 0 6px;
+    color: var(--primary-dark);
+}
+
+.stat-card > span {
+    color: #98A49F;
+    font-size: 10px;
+}
+
+/* =========================================
+   CONTENT PANELS
+========================================= */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 20px;
+}
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(25,50,40,0.035);
+    min-width: 0;
+}
+
+.panel-heading {
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   QUICK ACTIONS
+========================================= */
+
+.action-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 11px;
+    transition: all 0.2s ease;
+}
+
+.action-card:hover {
+    border-color: #77B99A;
+    background: #F5FAF7;
+    transform: translateY(-2px);
+}
+
+.action-icon {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    background: #E5F1EA;
+    color: var(--primary);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 19px;
+}
+
+.action-card > div:nth-child(2) {
+    flex: 1;
+}
+
+.action-card strong {
+    display: block;
+    color: var(--primary-dark);
+    font-size: 12px;
+}
+
+.action-card p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.action-card > span {
+    color: var(--green);
+    font-size: 21px;
+}
+
+/* =========================================
+   RECENT ACTIVITY
+========================================= */
+
+.empty-state {
+    min-height: 235px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.empty-icon {
+    width: 53px;
+    height: 53px;
+    border-radius: 50%;
+    background: #E8F1EC;
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    margin-bottom: 16px;
+}
+
+.empty-state strong {
+    font-size: 12px;
+    color: var(--primary-dark);
+}
+
+.empty-state p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 7px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #8A9891;
+    font-size: 10px;
+    padding: 26px 3px 8px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 17px;
+    }
+
+    .brand {
+        padding-bottom: 18px;
+    }
+
+    .menu-label {
+        display: none;
+    }
+
+    .navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .nav-item {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .sidebar-bottom {
+        flex-direction: row;
+        margin-top: 15px;
+        padding-top: 12px;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .topbar h1 {
+        font-size: 23px;
+    }
+
+    .welcome-banner {
+        padding: 25px;
+    }
+
+    .welcome-mark {
+        display: none;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile span {
+        display: none;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
