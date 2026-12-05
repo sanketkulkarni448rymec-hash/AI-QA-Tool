@@ -1,9 +1,24 @@
 
 /* ==========================================
-   AI QA TOOL - CBRE INSPIRED DESIGN
+   QUALIAI - CBRE INSPIRED DESIGN
+   Unified Dashboard Theme
 ========================================== */
 
 /* GENERAL */
+
+:root {
+    --primary: #003F2D;
+    --primary-dark: #012A2D;
+    --accent: #003F2D;
+    --background: #F4F7F5;
+    --white: #FFFFFF;
+    --text: #243447;
+    --muted: #71817D;
+    --border: #E2E9E5;
+    --green: #16865C;
+    --red: #D64545;
+    --purple: #538184;
+}
 
 * {
     box-sizing: border-box;
@@ -12,8 +27,8 @@
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    background: #f5f6f5;
-    color: #333333;
+    background: var(--background);
+    color: var(--text);
     font-size: 14px;
 }
 
@@ -22,7 +37,6 @@ body {
     min-height: 100vh;
 }
 
-
 /* ==========================================
    LEFT SIDEBAR
 ========================================== */
@@ -30,8 +44,8 @@ body {
 .sidebar {
     width: 250px;
     min-width: 250px;
-    background: #263b35;
-    color: #ffffff;
+    background: var(--primary-dark);
+    color: var(--white);
     padding: 25px 15px;
 }
 
@@ -39,9 +53,10 @@ body {
     margin: 0 0 30px;
     text-align: left;
     padding: 0 10px 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
     font-size: 21px;
     font-weight: 600;
+    color: var(--white);
 }
 
 .sidebar nav {
@@ -57,7 +72,7 @@ body {
     border-left: 3px solid transparent;
     border-radius: 3px;
     background: transparent;
-    color: #e5eae7;
+    color: #D1DFD9;
     text-align: left;
     cursor: pointer;
     font-size: 14px;
@@ -65,17 +80,16 @@ body {
 }
 
 .nav-btn:hover {
-    background: #354d44;
-    color: #ffffff;
+    background: rgba(255,255,255,0.09);
+    color: var(--white);
 }
 
 .nav-btn.active {
-    background: #3f5c4e;
-    border-left-color: #70ad47;
-    color: #ffffff;
+    background: rgba(23,232,143,0.12);
+    border-left-color: var(--accent);
+    color: var(--accent);
     font-weight: 600;
 }
-
 
 /* ==========================================
    MAIN CONTENT
@@ -92,39 +106,37 @@ body {
 }
 
 h1 {
-    color: #263b35;
+    color: var(--primary);
     font-size: 26px;
     font-weight: 600;
     margin: 0 0 10px;
 }
 
 .content-section > p {
-    color: #666666;
+    color: var(--muted);
     margin-bottom: 20px;
     line-height: 1.5;
 }
-
 
 /* ==========================================
    PANELS
 ========================================== */
 
 .panel {
-    background: #ffffff;
+    background: var(--white);
     padding: 25px;
     margin-top: 22px;
     border-radius: 5px;
-    border: 1px solid #dedede;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 
 .panel h3 {
     margin-top: 0;
-    color: #263b35;
+    color: var(--primary);
     font-size: 18px;
     font-weight: 600;
 }
-
 
 /* ==========================================
    FORM ELEMENTS
@@ -138,19 +150,19 @@ label {
     display: block;
     margin-bottom: 8px;
     font-weight: 600;
-    color: #444444;
+    color: var(--text);
 }
 
 input,
 textarea {
     width: 100%;
     padding: 11px 12px;
-    border: 1px solid #c8ceca;
+    border: 1px solid #C8D4CE;
     border-radius: 4px;
     font-size: 14px;
     font-family: inherit;
-    background: #ffffff;
-    color: #333333;
+    background: var(--white);
+    color: var(--text);
 }
 
 textarea {
@@ -160,17 +172,16 @@ textarea {
 input:focus,
 textarea:focus {
     outline: none;
-    border-color: #70ad47;
-    box-shadow: 0 0 0 2px rgba(112, 173, 71, 0.12);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(0,63,45,0.12);
 }
 
 .form-group small {
     display: block;
     margin-top: 6px;
-    color: #777777;
+    color: var(--muted);
     font-size: 12px;
 }
-
 
 /* ==========================================
    BUTTONS
@@ -182,7 +193,7 @@ textarea:focus {
     border: none;
     border-radius: 4px;
     padding: 11px 19px;
-    color: #ffffff;
+    color: var(--white);
     font-weight: 600;
     cursor: pointer;
     margin-top: 10px;
@@ -190,35 +201,28 @@ textarea:focus {
     transition: background 0.2s ease;
 }
 
-.primary-btn {
-    background: #527f3d;
-}
-
-.primary-btn:hover {
-    background: #416b30;
-}
-
+.primary-btn,
 .success-btn {
-    background: #527f3d;
+    background: var(--primary);
 }
 
+.primary-btn:hover,
 .success-btn:hover {
-    background: #416b30;
+    background: var(--primary-dark);
 }
 
 .secondary-btn {
-    background: #59665f;
+    background: #435254;
 }
 
 .secondary-btn:hover {
-    background: #414c46;
+    background: #293D3D;
 }
 
 button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
-
 
 /* ==========================================
    TEST CASE GENERATOR
@@ -229,8 +233,8 @@ button:disabled {
 }
 
 .test-case-count {
-    background: #edf4e9;
-    color: #416b30;
+    background: #E5F1EA;
+    color: var(--primary);
     padding: 7px 12px;
     border-radius: 4px;
     font-weight: 600;
@@ -238,9 +242,9 @@ button:disabled {
 }
 
 .test-case-card {
-    background: #ffffff;
-    border: 1px solid #dce2dd;
-    border-left: 4px solid #70ad47;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
     border-radius: 5px;
     padding: 20px;
     margin-bottom: 15px;
@@ -256,14 +260,14 @@ button:disabled {
 
 .test-case-heading h4 {
     margin: 0;
-    color: #263b35;
+    color: var(--primary);
     font-size: 16px;
 }
 
 .test-case-id {
     display: inline-block;
-    background: #edf4e9;
-    color: #416b30;
+    background: #E5F1EA;
+    color: var(--primary);
     border-radius: 4px;
     padding: 6px 10px;
     font-size: 12px;
@@ -278,14 +282,14 @@ button:disabled {
 
 .test-case-field {
     padding: 10px 12px;
-    background: #f8f9f8;
+    background: #F4F7F5;
     border-radius: 4px;
-    border: 1px solid #e8ece9;
+    border: 1px solid var(--border);
 }
 
 .test-case-field strong {
     display: block;
-    color: #263b35;
+    color: var(--primary);
     margin-bottom: 6px;
 }
 
@@ -306,13 +310,12 @@ button:disabled {
 }
 
 .error-message {
-    color: #b83b3b;
-    background: #fff0f0;
+    color: var(--red);
+    background: #FFF0F0;
     padding: 12px;
     border-radius: 4px;
-    border: 1px solid #f0caca;
+    border: 1px solid #F0CACA;
 }
-
 
 /* ==========================================
    EXCEL EXPORT
@@ -321,21 +324,20 @@ button:disabled {
 #exportActions {
     margin-top: 18px;
     padding-top: 15px;
-    border-top: 1px solid #e0e4e1;
+    border-top: 1px solid var(--border);
 }
 
 #downloadExcelBtn {
     margin-top: 0;
 }
 
-
 /* ==========================================
    EVIDENCE MANAGEMENT
 ========================================== */
 
 .evidence-item {
-    background: #ffffff;
-    border: 1px solid #dedede;
+    background: var(--white);
+    border: 1px solid var(--border);
     border-radius: 5px;
     padding: 20px;
     margin-bottom: 18px;
@@ -343,17 +345,16 @@ button:disabled {
 
 .evidence-item h3,
 .evidence-item h4 {
-    color: #263b35;
+    color: var(--primary);
     margin-top: 0;
     font-size: 16px;
 }
 
 .evidence-item p {
-    color: #666666;
+    color: var(--muted);
     overflow-wrap: anywhere;
     line-height: 1.5;
 }
-
 
 /* ==========================================
    SELECTED EVIDENCE FILES
@@ -364,15 +365,15 @@ button:disabled {
 }
 
 .selected-evidence-container h3 {
-    color: #263b35;
+    color: var(--primary);
     font-size: 16px;
     margin-bottom: 15px;
 }
 
 .selected-file-card {
-    background: #f8f9f8;
-    border: 1px solid #dce2dd;
-    border-left: 4px solid #70ad47;
+    background: #F4F7F5;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
     border-radius: 5px;
     padding: 16px;
     margin-bottom: 14px;
@@ -386,11 +387,11 @@ button:disabled {
 }
 
 .selected-file-heading strong {
-    color: #263b35;
+    color: var(--primary);
 }
 
 .selected-file-heading span {
-    color: #527f3d;
+    color: var(--green);
     overflow-wrap: anywhere;
 }
 
@@ -399,13 +400,12 @@ button:disabled {
 }
 
 .selected-file-card textarea {
-    background: #ffffff;
+    background: var(--white);
 }
 
 .file-description-input {
     min-height: 65px;
 }
-
 
 /* ==========================================
    EVIDENCE FILE LIST
@@ -424,8 +424,8 @@ button:disabled {
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    background: #f8f9f8;
-    border: 1px solid #e0e4e1;
+    background: #F4F7F5;
+    border: 1px solid var(--border);
     padding: 14px;
     border-radius: 4px;
 }
@@ -439,18 +439,17 @@ button:disabled {
 }
 
 .evidence-file-name {
-    color: #333333;
+    color: var(--text);
     font-size: 14px;
     overflow-wrap: anywhere;
 }
 
 .evidence-file-description {
     font-size: 13px;
-    color: #777777;
+    color: var(--muted);
     margin: 0;
     overflow-wrap: anywhere;
 }
-
 
 /* ==========================================
    VIEW, DOWNLOAD AND DELETE BUTTONS
@@ -469,7 +468,7 @@ button:disabled {
     border: none;
     padding: 9px 16px;
     border-radius: 4px;
-    color: #ffffff;
+    color: var(--white);
     font-weight: 600;
     cursor: pointer;
     font-size: 13px;
@@ -479,29 +478,28 @@ button:disabled {
 }
 
 .evidence-view-btn {
-    background: #527f3d;
+    background: var(--primary);
 }
 
 .evidence-view-btn:hover {
-    background: #416b30;
+    background: var(--primary-dark);
 }
 
 .evidence-download-btn {
-    background: #59665f;
+    background: #435254;
 }
 
 .evidence-download-btn:hover {
-    background: #414c46;
+    background: #293D3D;
 }
 
 .evidence-delete-btn {
-    background: #b83b3b;
+    background: #B83B3B;
 }
 
 .evidence-delete-btn:hover {
-    background: #942d2d;
+    background: #942D2D;
 }
-
 
 /* ==========================================
    WORD DOCUMENT DOWNLOAD
@@ -513,15 +511,15 @@ button:disabled {
     gap: 10px;
     margin-top: 18px;
     padding-top: 15px;
-    border-top: 1px solid #e0e4e1;
+    border-top: 1px solid var(--border);
 }
 
 .evidence-word-btn {
     border: none;
     border-radius: 4px;
     padding: 11px 18px;
-    background: #315b87;
-    color: #ffffff;
+    background: #435254;
+    color: var(--white);
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -529,9 +527,8 @@ button:disabled {
 }
 
 .evidence-word-btn:hover {
-    background: #24466b;
+    background: #293D3D;
 }
-
 
 /* ==========================================
    DISABLED BUTTONS
@@ -544,7 +541,6 @@ button:disabled {
     cursor: not-allowed;
 }
 
-
 /* ==========================================
    UPLOAD STATUS
 ========================================== */
@@ -554,7 +550,6 @@ button:disabled {
     font-weight: 600;
     overflow-wrap: anywhere;
 }
-
 
 /* ==========================================
    EVIDENCE HEADER
@@ -567,7 +562,6 @@ button:disabled {
     flex-wrap: wrap;
     gap: 12px;
 }
-
 
 /* ==========================================
    RESPONSIVE DESIGN
@@ -628,3 +622,73 @@ button:disabled {
         flex-direction: column;
     }
 }
+
+/* ==========================================
+   DASHBOARD LINK AND SIDEBAR USER INFORMATION
+========================================== */
+
+.sidebar a.nav-btn {
+    display: block;
+    text-decoration: none;
+    text-align: left;
+    width: 100%;
+}
+
+.sidebar-user {
+    margin-top: auto;
+    padding: 15px 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.sidebar-user .user-email {
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.sidebar-user .user-role {
+    font-size: 12px;
+    color: #17E88F;
+    text-transform: capitalize;
+}
+
+/* ==========================================
+   TOP RIGHT USER INFORMATION
+========================================== */
+
+.main-topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    padding: 15px 25px;
+    box-sizing: border-box;
+}
+
+.topbar-user {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    text-align: right;
+}
+
+.topbar-user .user-email {
+    color: #003F2D;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.topbar-user .user-role {
+    color: #16865C;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
