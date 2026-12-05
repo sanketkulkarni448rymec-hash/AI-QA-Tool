@@ -1,0 +1,70 @@
+
+name: Render Deploy and Playwright Tests
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wait-for-render-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Wait for Render deployment
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: srv-dc5q0nt6e07s73bmmj90
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          echo "Waiting for Render deployment..."
+          echo "Commit: $COMMIT_SHA"
+
+          for attempt in {1..40}; do
+            response=$(curl -sS --fail-with-body \
+              -H "Authorization: Bearer $RENDER_API_KEY" \
+              -H "Accept: application/json" \
+              "https://api.render.com/v1/services/$RENDER_SERVICE_ID/deploys?limit=20")
+
+            status=$(echo "$response" | jq -r \
+              --arg sha "$COMMIT_SHA" \
+              '[.[] | select(.deploy.commit.id == $sha)] | first | .deploy.status // empty')
+
+            echo "Attempt $attempt: Render status = ${status:-not found yet}"
+
+            if [ "$status" = "live" ]; then
+              echo "Render deployment is LIVE!"
+              exit 0
+            fi
+
+            if [[ "$status" == *"failed"* || "$status" == "canceled" ]]; then
+              echo "Render deployment failed with status: $status"
+              exit 1
+            fi
+
+            sleep 15
+          done
+
+          echo "Timed out waiting for Render deployment."
+          exit 1
+
+      - name: Trigger Playwright automation
+        env:
+          AUTOMATION_REPO_TOKEN: ${{ secrets.AUTOMATION_REPO_TOKEN }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          curl --fail-with-body -sS \
+            -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $AUTOMATION_REPO_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/sanketkulkarni448rymec-hash/QualiAI-Automation-TS/dispatches \
+            -d "$(jq -n --arg sha "$COMMIT_SHA" \
+              '{event_type:"qualiai-deployment-ready",client_payload:{commit_sha:$sha}}')"
+
+          echo "Playwright automation trigger sent successfully!"
